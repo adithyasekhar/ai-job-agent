@@ -1,0 +1,68 @@
+name: Release
+
+# Pushing a tag like v2.2.0 builds the Windows zip and attaches it to that GitHub release.
+# The build also runs (zip kept as a workflow artifact, no release) when the build inputs change in a PR.
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [build.py, requirements.txt, main.py, ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write   # to create the release / upload the zip on a tag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+
+      - name: Tests must pass before a build
+        run: pytest -q
+
+      - name: Tag must match APP_VERSION (the zip is named from it)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          version=$(python -c "from jobagent.settings import APP_VERSION; print(APP_VERSION)")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match APP_VERSION $version in jobagent/settings.py"
+            exit 1
+          fi
+
+      - name: Build
+        run: python build.py --zip --no-install
+
+      - name: Find the zip
+        id: zip
+        shell: bash
+        run: |
+          zip=$(ls "$LOCALAPPDATA"/AIJobAgent-build/CareerPilot-AI-v*-windows.zip)
+          echo "path=$zip" >> "$GITHUB_OUTPUT"
+          ls -la "$zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-zip
+          path: ${{ steps.zip.outputs.path }}
+          retention-days: 14
+
+      - name: Attach to the release (draft with generated notes if none exists yet)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${{ steps.zip.outputs.path }}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${{ steps.zip.outputs.path }}" --draft \
+              --title "CareerPilot AI $GITHUB_REF_NAME" --generate-notes
+          fi

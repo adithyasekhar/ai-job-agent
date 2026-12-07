@@ -1,5 +1,7 @@
 # CareerPilot AI
 
+[![CI](https://github.com/adithyasekhar/ai-job-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/adithyasekhar/ai-job-agent/actions/workflows/ci.yml)
+
 **Discover · Match · Connect · Apply.** A local-first Windows app that finds entry- to mid-level AI jobs in the
 USA every 30 minutes, ranks them against your resume, flags remote work and visa sponsorship, drafts cover letters
 and outreach notes, reminds you to follow up, and works on your phone over Wi-Fi. It runs from the system tray, and
@@ -72,6 +74,20 @@ python -m venv %LOCALAPPDATA%\AIJobAgent-build\venv
 This installs to `%LOCALAPPDATA%\Programs\CareerPilot AI` with Desktop and Start-menu shortcuts. Run from source
 with `python main.py`.
 
+### Tests
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+The tests cover the matching core (embedding scores, the blended match %, dedupe, sponsorship and experience-level
+labels, keyword scoring) with synthetic jobs and a synthetic resume; Ollama and the network are never called. CI runs
+them and a lint (`ruff check .`) on every push and pull request.
+
+### Releases
+Pushing a version tag (for example `v2.2.0`, matching `APP_VERSION` in `jobagent/settings.py`) makes the
+[Release workflow](.github/workflows/release.yml) run the tests, build the Windows zip and attach it to that GitHub
+release (a draft is created if the release doesn't exist yet).
+
 ## Your data
 Everything personal lives in `Documents\AI Job Agent` (tracker, profile, cover letters, run log, embeddings) and is
 not part of this repository. Start from [profile.example.md](profile.example.md).
@@ -91,3 +107,4 @@ not part of this repository. Start from [profile.example.md](profile.example.md)
 - `jobagent/remote.py`: phone access over Wi-Fi
 - `jobagent/ui/index.html`: the interface
 - `build.py`: PyInstaller build and install
+- `tests/`: pytest tests and synthetic fixtures
