@@ -13,3 +13,4 @@ profile.md
 runs/
 drafts/
 *.log
+.pytest_cache/

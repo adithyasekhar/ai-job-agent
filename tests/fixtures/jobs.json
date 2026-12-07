@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1001", "title": "Machine Learning Engineer", "companyName": "Acme Robotics",
+    "location": "Austin, TX (Remote)", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1001?trk=abc",
+    "description": "Build and ship PyTorch models in Python on AWS. 2+ years of experience with machine learning in production. We are unable to sponsor visas for this role."
+  },
+  {
+    "id": "1002", "title": "Machine Learning Engineer", "companyName": "ACME ROBOTICS",
+    "location": "Austin, TX", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1002",
+    "description": "Same role reposted under a new id."
+  },
+  {
+    "id": "1003", "title": "Senior AI Engineer", "companyName": "Globex",
+    "location": "New York, NY", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1003",
+    "description": "Lead our LLM platform team. 8+ years of experience."
+  },
+  {
+    "id": "1004", "title": "Accountant", "companyName": "Initech",
+    "location": "Dallas, TX", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1004",
+    "description": "Month-end close, reconciliations and audit support."
+  },
+  {
+    "id": "1005", "title": "AI Engineer I", "companyName": "Beta Health",
+    "location": "Chicago, IL", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1005",
+    "description": "Prototype LLM features with Python, SQL and RAG. Visa sponsorship is available. OPT candidates are welcome. This is an on-site role."
+  },
+  {
+    "id": "1006", "title": "Data Scientist II", "companyName": "Umbrella Analytics",
+    "location": "Denver, CO", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1006",
+    "description": "Statistics, Spark, Snowflake, Tableau and Kubernetes. Hybrid, 3 days per week in the office. Visa sponsorship is available on a case-by-case basis."
+  },
+  {
+    "id": "1007", "title": "Junior ML Engineer", "companyName": "Hooli",
+    "location": "Seattle, WA", "experienceLevel": "",
+    "jobUrl": "https://example.com/jobs/1007",
+    "description": "Machine learning pipelines in Python. 5+ years of experience in software engineering."
+  },
+  {
+    "id": "1008", "title": "Machine Learning Intern", "companyName": "Vandelay",
+    "location": "Remote", "experienceLevel": "Internship",
+    "jobUrl": "https://example.com/jobs/1008",
+    "description": "Summer internship working on deep learning and computer vision with PyTorch."
+  }
+]
