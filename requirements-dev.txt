@@ -1,0 +1,5 @@
+# What the tests import (the full app needs requirements.txt)
+numpy
+requests
+anthropic
+pytest>=8
